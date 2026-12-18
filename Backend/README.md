@@ -56,4 +56,4 @@ dotnet user-secrets set "Jwt:Key" "una-clave-larga-y-aleatoria-de-al-menos-32-ca
 
 Sin `Auth:Usuario`/`Auth:PasswordHash`/`Jwt:Key` configurados, `POST /api/auth/login` (o el arranque de la app, en el caso de `Jwt:Key`) falla con un error explícito.
 
-Endpoints protegidos con `[Authorize]`: `GET /api/pedidos` (listado del panel), `POST /api/pedidos/{id}/confirmar` y `POST /api/pedidos/{id}/cancelar`. El catálogo y `POST /api/pedidos` (creación desde el carrito del cliente) quedan públicos.
+Endpoints protegidos con `[Authorize]`: `GET /api/pedidos` (listado del panel), `POST /api/pedidos/{id}/confirmar` y `POST /api/pedidos/{id}/cancelar`, y los de escritura de productos y categorías (`POST`, `PUT` y `DELETE` en `/api/productos` y `/api/categorias`, más `POST` y `DELETE` en `/api/productos/{id}/imagen`). Los `GET` del catálogo y `POST /api/pedidos` (creación desde el carrito del cliente) quedan públicos.
