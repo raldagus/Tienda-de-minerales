@@ -168,7 +168,8 @@ La aplicación queda disponible en `http://localhost:4200`. El panel de administ
 
 ---
 
-## Autor
+## Autora
 
-**Agustina Leiva Daza** ([@raldagus](https://github.com/raldagus))
+**Agustina Leiva Daza** ([@raldagus](https://github.com/raldagus))  
+🌐 **Portfolio:** https://portafolio-gamma-two-53.vercel.app/  
 Catamarca, Argentina
