@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TiendaApi.DTOs;
 using TiendaApi.Services.Interfaces;
@@ -34,6 +35,7 @@ public class ProductosController : ControllerBase
     }
 
     /// <summary>Crea un nuevo producto.</summary>
+    [Authorize]
     [HttpPost]
     public async Task<ActionResult<ProductoResponseDto>> Agregar(ProductoCrearDto dto)
     {
@@ -49,6 +51,7 @@ public class ProductosController : ControllerBase
     }
 
     /// <summary>Modifica un producto existente.</summary>
+    [Authorize]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<ProductoResponseDto>> Modificar(int id, ProductoEditarDto dto)
     {
@@ -64,6 +67,7 @@ public class ProductosController : ControllerBase
     }
 
     /// <summary>Elimina lógicamente un producto (borrado lógico).</summary>
+    [Authorize]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Eliminar(int id)
     {
@@ -72,6 +76,7 @@ public class ProductosController : ControllerBase
     }
 
     /// <summary>Sube o reemplaza la imagen demostrativa de un producto.</summary>
+    [Authorize]
     [HttpPost("{id:int}/imagen")]
     [Consumes("multipart/form-data")]
     [RequestSizeLimit(5_242_880)]
@@ -89,6 +94,7 @@ public class ProductosController : ControllerBase
     }
 
     /// <summary>Elimina la imagen demostrativa de un producto.</summary>
+    [Authorize]
     [HttpDelete("{id:int}/imagen")]
     public async Task<IActionResult> EliminarImagen(int id)
     {

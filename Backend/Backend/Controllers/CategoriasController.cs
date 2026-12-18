@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TiendaApi.DTOs;
 using TiendaApi.Services.Interfaces;
@@ -33,6 +34,7 @@ public class CategoriasController : ControllerBase
     }
 
     /// <summary>Crea una nueva categoría.</summary>
+    [Authorize]
     [HttpPost]
     public async Task<ActionResult<CategoriaResponseDto>> Agregar(CategoriaCrearDto dto)
     {
@@ -48,6 +50,7 @@ public class CategoriasController : ControllerBase
     }
 
     /// <summary>Modifica una categoría existente.</summary>
+    [Authorize]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<CategoriaResponseDto>> Modificar(int id, CategoriaEditarDto dto)
     {
@@ -63,6 +66,7 @@ public class CategoriasController : ControllerBase
     }
 
     /// <summary>Elimina lógicamente una categoría (borrado lógico).</summary>
+    [Authorize]
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Eliminar(int id)
     {
